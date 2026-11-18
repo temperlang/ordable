@@ -243,7 +243,7 @@ export function initSortOff() {
   // Each column's rows, by id, kept across renders so they can glide.
   /** @type {Record<string, Map<string, HTMLElement>>} */
   const elements = { plain: new Map(), ordable: new Map(), intl: new Map() };
-  /** @type {Row[]} */
+  /** @type {readonly Row[]} */
   let ordableOrder = [];
 
   /**
@@ -318,7 +318,7 @@ export function initSortOff() {
    * equal, and puts the column in place. Returns how many.
    *
    * @param {string} column
-   * @param {Row[]} rows
+   * @param {readonly Row[]} rows
    * @param {(a: string, b: string) => number} compare
    */
   function markTies(column, rows, compare) {

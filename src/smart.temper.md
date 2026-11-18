@@ -110,32 +110,30 @@ The options, and the functions as methods:
       public compare(a: String, b: String): Int { compareWith(a, b, this) }
 
       public sort(strings: List<String>): List<String> {
-        sortedPositions(strings).map { i => strings[i] }
+        sortedPositions(strings, this).map { i => strings[i] }
       }
 
       public sortByKey<T>(items: List<T>, key: fn (T): String): List<T> {
-        sortedPositions(items.map(key)).map { i => items[i] }
+        sortedPositions(items.map(key), this).map { i => items[i] }
       }
 
       public key(s: String): String { keyWith(s, this) }
+    }
 
-Positions sorted by their keys, stably. Past a few items, it first
-makes each key's [smart sort key](key.temper.md), so each comparison is
-a plain string comparison instead of a smart one. (It's a method because
-Temper's C++ backend declares plain module functions too late for
-generic methods, like `sortByKey`, to call them.)
+Positions sorted by their keys in `order`, stably. Past a few items, it
+first makes each key's [smart sort key](key.temper.md), so each
+comparison is a plain string comparison instead of a smart one.
 
-      private sortedPositions(keys: List<String>): List<Int> {
-        let positions = new ListBuilder<Int>();
-        for (var i = 0; i < keys.length; i += 1) {
-          positions.add(i);
-        }
-        if (keys.length < sortKeysFrom) {
-          positions.toList().sorted { a, b => compareWith(keys[a], keys[b], this) }
-        } else {
-          let smartKeys: List<String> = keys.map { k => keyWith(k, this) };
-          positions.toList().sorted { a, b => smartKeys[a] <=> smartKeys[b] }
-        }
+    let sortedPositions(keys: List<String>, order: Order): List<Int> {
+      let positions = new ListBuilder<Int>();
+      for (var i = 0; i < keys.length; i += 1) {
+        positions.add(i);
+      }
+      if (keys.length < sortKeysFrom) {
+        positions.toList().sorted { a, b => compareWith(keys[a], keys[b], order) }
+      } else {
+        let smartKeys: List<String> = keys.map { k => keyWith(k, order) };
+        positions.toList().sorted { a, b => smartKeys[a] <=> smartKeys[b] }
       }
     }
 
