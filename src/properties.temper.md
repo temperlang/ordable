@@ -29,7 +29,7 @@ benchmark comparisons across backends.
 
       public pick(n: Int): Int {
         state = (state * 75 + 74) % 65537;
-        (state % n) orelse panic()
+        state % n
       }
     }
 

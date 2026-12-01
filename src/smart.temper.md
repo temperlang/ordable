@@ -327,7 +327,7 @@ code point, so case decides before the letter.
     let leadStep = 0x110000;
 
     let nextRest(at: Int): Int {
-      if (((at + 1) % 4 orelse panic()) != 0 && fullFolds[at + 1] != 0) { at + 1 } else { -1 }
+      if ((at + 1) % 4 != 0 && fullFolds[at + 1] != 0) { at + 1 } else { -1 }
     }
 
 The last levels, from accents on, over the characters other than

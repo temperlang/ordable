@@ -239,8 +239,8 @@ The first code point of every key in this layout: format 0.
       } else {
         let past = shifted - 0xD7FF;
         builder.appendCodePoint(0xD7FF) orelse panic();
-        builder.appendCodePoint(0x100 + (past / 0x7F00 orelse panic())) orelse panic();
-        builder.appendCodePoint(0x100 + (past % 0x7F00 orelse panic())) orelse panic();
+        builder.appendCodePoint(0x100 + past / 0x7F00) orelse panic();
+        builder.appendCodePoint(0x100 + past % 0x7F00) orelse panic();
       }
     }
 
