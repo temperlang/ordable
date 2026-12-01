@@ -71,11 +71,11 @@ public class Tour {
         // through its builder: here uppercase first, then case first.
         Order upperFirst = new Order.Builder().upperFirst(true).build();  // snippet: options
         System.out.println("uppercase first: " + String.join(" ", upperFirst.sort(files)));  // snippet: options
-        Order caseFirst = new Order.Builder().casing(Casing.first).build();  // snippet: options
+        Order caseFirst = new Order.Builder().casing(Casing.getFirst()).build();  // snippet: options
         System.out.println("case first: " + String.join(" ", caseFirst.sort(files)));  // snippet: options
         // Or let different strings be equal, here ignoring accents and
         // case, with equal keys too.
-        Order loose = new Order.Builder().casing(Casing.ignored).ignoreAccents(true).build();  // snippet: equal
+        Order loose = new Order.Builder().casing(Casing.getIgnored()).ignoreAccents(true).build();  // snippet: equal
         System.out.println("ignoring accents and case, Café vs CAFE: " + order(loose.compare("Café", "CAFE")));  // snippet: equal
         System.out.println("same key: " + (loose.key("Café").equals(loose.key("CAFE")) ? "yes" : "no"));  // snippet: equal
         // Or compare numbers by value alone, whatever their leading zeros
