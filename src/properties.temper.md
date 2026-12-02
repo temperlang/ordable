@@ -22,14 +22,14 @@ benchmark comparisons across backends.
         let builder = new StringBuilder();
         let length = pick(maxLength + 1);
         for (var i = 0; i < length; i += 1) {
-          builder.appendCodePoint(alphabet[pick(alphabet.length)]) orelse panic();
+          builder.appendCodePoint(alphabet[pick(alphabet.length)]);
         }
         builder.toString()
       }
 
       public pick(n: Int): Int {
         state = (state * 75 + 74) % 65537;
-        (state % n) orelse panic()
+        state % n
       }
     }
 

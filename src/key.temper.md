@@ -178,8 +178,8 @@ keeps them in order too.
         }
       }
       let key = new StringBuilder();
-      key.appendCodePoint(keyFormat) orelse panic();
-      key.appendCodePoint(optionsCode(order)) orelse panic();
+      key.appendCodePoint(keyFormat);
+      key.appendCodePoint(optionsCode(order));
       key.append(main.toString());
       let levels: List<StringBuilder> = [zeros, scripts, marks, cases, codes];
       let sections: List<String> = levels.map { level => level.toString() };
@@ -189,7 +189,7 @@ keeps them in order too.
         last -= 1;
       }
       for (var k = 0; k <= last; k += 1) {
-        key.appendCodePoint(separator) orelse panic();
+        key.appendCodePoint(separator);
         key.append(sections[k]);
       }
       key.toString()
@@ -235,12 +235,12 @@ The first code point of every key in this layout: format 0.
     let appendCodePoint(builder: StringBuilder, c: Int): Void {
       let shifted = c + shift;
       if (shifted < 0xD7FF) {
-        builder.appendCodePoint(shifted) orelse panic();
+        builder.appendCodePoint(shifted);
       } else {
         let past = shifted - 0xD7FF;
-        builder.appendCodePoint(0xD7FF) orelse panic();
-        builder.appendCodePoint(0x100 + (past / 0x7F00 orelse panic())) orelse panic();
-        builder.appendCodePoint(0x100 + (past % 0x7F00 orelse panic())) orelse panic();
+        builder.appendCodePoint(0xD7FF);
+        builder.appendCodePoint(0x100 + (past / 0x7F00));
+        builder.appendCodePoint(0x100 + (past % 0x7F00));
       }
     }
 

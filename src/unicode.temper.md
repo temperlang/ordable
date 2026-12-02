@@ -172,7 +172,7 @@ entry, the first being its key, or -1 if there's none.
 
     let findEntry(table: List<Int>, width: Int, c: Int): Int {
       var low = 0;
-      var high = (table.length / width) orelse panic();
+      var high = table.length / width;
       while (high - low > 1) {
         let middle = (low + high) / 2;
         if (table[middle * width] <= c) {
