@@ -40,7 +40,7 @@ Each key is made once, not once per comparison, so `key` can do some work.
 Items with the same key keep their order. For [options](#options), an
 `Order`'s `sortByKey` method does the same.
 
-    export let sortSmartByKey<T>(items: List<T>, key: fn (T): String): List<T> {
+    export let sortSmartByKey<T>(items: List<T>, key: Mapper<T, String>): List<T> {
       smart.sortByKey(items, key)
     }
 
@@ -113,7 +113,7 @@ The options, and the functions as methods:
         sortedPositions(strings, this).map { i => strings[i] }
       }
 
-      public sortByKey<T>(items: List<T>, key: fn (T): String): List<T> {
+      public sortByKey<T>(items: List<T>, key: Mapper<T, String>): List<T> {
         sortedPositions(items.map(key), this).map { i => items[i] }
       }
 

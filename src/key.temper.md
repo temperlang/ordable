@@ -252,8 +252,8 @@ with code points far past the separator's shift.
 
     let checkKeys(
       test: Test,
-      compare: fn (String, String): Int,
-      key: fn (String): String,
+      compare: Comparator<String>,
+      key: Mapper<String, String>,
     ): Void {
       let gen = new Strings(2);
       let builder = new ListBuilder<String>();
