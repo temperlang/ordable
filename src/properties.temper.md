@@ -53,7 +53,7 @@ With an option that ignores something, different strings can compare
 equal, so `total` is false: the order is then total over what's left,
 and sorting gives one answer up to equal strings.
 
-    let checkOrder(test: Test, total: Boolean, compare: fn (String, String): Int): Void {
+    let checkOrder(test: Test, total: Boolean, compare: Comparator<String>): Void {
       let gen = new Strings(1);
       let builder = new ListBuilder<String>();
       for (var i = 0; i < generatedCount; i += 1) {
