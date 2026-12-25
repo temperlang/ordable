@@ -12,21 +12,21 @@ In Temper, and the same API in each supported language:
 
 ```temper
 let names = ["img12.png", "img10.png", "img2.png", "img1.png"];
-sortSmart(names); // img1.png img2.png img10.png img12.png
+let sorted = sortSmart(names); // img1.png img2.png img10.png img12.png
 
-compareSmart("file2", "file10"); // Negative: file2 comes first
-compareSmart("a", "B"); // Negative: case only breaks ties
+let before = compareSmart("file2", "file10"); // Negative: file2 comes first
+let tie = compareSmart("a", "B"); // Negative: case only breaks ties
 
 // Any items, by a string from each, such as files by name.
-sortSmartByKey(files) { file => file.name };
+let byName = sortSmartByKey(files) { file => file.name };
 
 // A string that sorts in smart order by plain comparison, as in a database.
-smartKey("file10"); // Sorts after smartKey("file2")
+let key = smartKey("file10"); // Sorts after smartKey("file2")
 
 // Options: an Order has the same functions as methods.
 let caseFirst: Order = { casing: Casing.first, upperFirst: true };
-caseFirst.sort(names); // Every IMG before every img, as plain sorting does
-caseFirst.sortByKey(files) { file => file.name };
+let caseSorted = caseFirst.sort(names); // Every IMG before every img, as plain sorting does
+let caseByName = caseFirst.sortByKey(files) { file => file.name };
 ```
 
 Also: a [tour](demos/README.md) of the whole API in each language, with
